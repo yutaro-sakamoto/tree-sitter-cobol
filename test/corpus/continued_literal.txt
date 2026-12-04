@@ -1,0 +1,36 @@
+====================================
+alphanumeric literal continued across lines
+====================================
+       identification division.
+       program-id. a.
+       data division.
+       working-storage section.
+       01 str1 PIC X(80) VALUE 'This literal runs past column 72 and con
+      -    'tinues on the next line, where it''s closed'.
+       01 str2 PIC X(10) VALUE 'one line'.
+       procedure division.
+---
+
+(start
+  (program_definition
+    (identification_division
+      (program_name))
+    (data_division
+      (working_storage_section
+        (data_description
+          (level_number)
+          (entry_name)
+          (picture_clause
+            (picture_x))
+          (value_clause
+            (value_item
+              (string))))
+        (data_description
+          (level_number)
+          (entry_name)
+          (picture_clause
+            (picture_x))
+          (value_clause
+            (value_item
+              (string))))))
+    (procedure_division)))
