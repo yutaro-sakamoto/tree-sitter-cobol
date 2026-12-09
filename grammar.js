@@ -636,6 +636,7 @@ module.exports = grammar({
       choice(
         $.INDEXED,
         seq($.RECORD, optional($._BINARY), $.SEQUENTIAL),
+        seq($.LINE, $.SEQUENTIAL),
         $.SEQUENTIAL,
         $.RELATIVE,
       )
@@ -1390,6 +1391,7 @@ module.exports = grammar({
       $.release_statement,
       $.return_statement,
       $.rewrite_statement,
+      $.unlock_statement,
       $.search_statement,
       $.set_statement,
       $.sort_statement,
@@ -1529,7 +1531,7 @@ module.exports = grammar({
             $.TIME,
             $.COMMAND_LINE,
             $.ENVIRONMENT_VALUE,
-            $.ENVIRONMENT,
+            seq($.ENVIRONMENT, optional($._LITERAL)),
             $.ARGUMENT_NUMBER,
             $.ARGUMENT_VALUE,
             $.MNEMONIC_NAME,
@@ -2381,6 +2383,12 @@ module.exports = grammar({
       field('file_name', $.WORD),
       optional($._RECORD),
       field('into', optional(seq($._INTO, $._identifier)))
+    ),
+
+    unlock_statement: $ => seq(
+      $._UNLOCK,
+      field('file_name', $.WORD),
+      optional(choice($._RECORD, $._RECORDS)),
     ),
 
     rewrite_statement: $ => seq(

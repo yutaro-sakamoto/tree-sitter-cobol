@@ -1,0 +1,36 @@
+====================================
+unlock
+====================================
+       identification division.
+       program-id. a.
+       procedure division.
+           unlock f.
+---
+(start
+  (program_definition
+    (identification_division
+      (program_name))
+    (procedure_division
+      (unlock_statement
+        file_name: (WORD))
+      (period))))
+
+====================================
+unlock record and records
+====================================
+       identification division.
+       program-id. a.
+       procedure division.
+           unlock f record
+           unlock g records.
+---
+(start
+  (program_definition
+    (identification_division
+      (program_name))
+    (procedure_division
+      (unlock_statement
+        file_name: (WORD))
+      (unlock_statement
+        file_name: (WORD))
+      (period))))
