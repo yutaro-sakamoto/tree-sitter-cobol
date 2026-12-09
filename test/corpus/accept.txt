@@ -1,0 +1,38 @@
+====================================
+accept from environment with a name
+====================================
+       identification division.
+       program-id. a.
+       procedure division.
+           accept x from environment "HOME".
+---
+(start
+  (program_definition
+    (identification_division
+      (program_name))
+    (procedure_division
+      (accept_statement
+        (qualified_word
+          (WORD))
+        from: (ENVIRONMENT)
+        from: (string))
+      (period))))
+
+====================================
+accept from environment
+====================================
+       identification division.
+       program-id. a.
+       procedure division.
+           accept x from environment.
+---
+(start
+  (program_definition
+    (identification_division
+      (program_name))
+    (procedure_division
+      (accept_statement
+        (qualified_word
+          (WORD))
+        from: (ENVIRONMENT))
+      (period))))

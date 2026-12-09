@@ -621,3 +621,56 @@ collating sequence is
           file_name: (WORD)
           (collating_sequence_clause
             (WORD)))))))
+====================================
+organization is line sequential
+====================================
+       identification division.
+       program-id. a.
+       environment division.
+       input-output section.
+       file-control.
+       select f assign to "f.txt"
+           organization is line sequential.
+---
+(start
+  (program_definition
+    (identification_division
+      (program_name))
+    (environment_division
+      (input_output_section
+        (select_statement
+          file_name: (WORD)
+          (assign_clause
+            to: (string))
+          (organization_clause
+            (LINE)
+            (SEQUENTIAL)))))))
+
+====================================
+organization line sequential with file status
+====================================
+       identification division.
+       program-id. a.
+       environment division.
+       input-output section.
+       file-control.
+       select f assign to "f.txt" organization line sequential
+           file status is s.
+---
+(start
+  (program_definition
+    (identification_division
+      (program_name))
+    (environment_division
+      (input_output_section
+        (select_statement
+          file_name: (WORD)
+          (assign_clause
+            to: (string))
+          (organization_clause
+            (LINE)
+            (SEQUENTIAL))
+          (file_status_clause
+            file_or_sort: (FILE)
+            reference: (qualified_word
+              (WORD))))))))
