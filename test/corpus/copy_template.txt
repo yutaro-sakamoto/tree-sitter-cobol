@@ -1,0 +1,90 @@
+================================================================================
+template word with ==TAG== placeholder
+================================================================================
+
+       01  ==PFX==-REC.
+           05  ==PFX==-ID    PIC 9(5).
+
+---
+
+(start
+  (copybook_fragment
+    (record_description_list
+      (data_description
+        (level_number)
+        (entry_name))
+      (data_description
+        (level_number)
+        (entry_name)
+        (picture_clause
+          (picture_9))))))
+
+================================================================================
+template word with :TAG: placeholder
+================================================================================
+
+       01  WS-:SFX:          PIC X(10).
+
+---
+
+(start
+  (copybook_fragment
+    (record_description_list
+      (data_description
+        (level_number)
+        (entry_name)
+        (picture_clause
+          (picture_x))))))
+
+================================================================================
+COPY with pseudo-text book name
+================================================================================
+
+       01  WS-A              PIC X.
+           COPY ==BOOK==.
+       01  WS-B              PIC X.
+
+---
+
+(start
+  (copybook_fragment
+    (record_description_list
+      (data_description
+        (level_number)
+        (entry_name)
+        (picture_clause
+          (picture_x)))
+      (copy_statement
+        (pseudo_text))
+      (data_description
+        (level_number)
+        (entry_name)
+        (picture_clause
+          (picture_x))))))
+
+================================================================================
+COPY with pseudo-text library
+================================================================================
+
+       01  WS-A              PIC X.
+           COPY RECS IN ==LIB==.
+       01  WS-B              PIC X.
+
+---
+
+(start
+  (copybook_fragment
+    (record_description_list
+      (data_description
+        (level_number)
+        (entry_name)
+        (picture_clause
+          (picture_x)))
+      (copy_statement
+        (WORD)
+        (pseudo_text))
+      (data_description
+        (level_number)
+        (entry_name)
+        (picture_clause
+          (picture_x))))))

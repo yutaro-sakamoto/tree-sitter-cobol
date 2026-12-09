@@ -1,0 +1,76 @@
+================================================================================
+copybook: SELECT entries
+================================================================================
+
+           SELECT IN-FILE ASSIGN TO 'in.dat'
+               ORGANIZATION IS SEQUENTIAL.
+           SELECT OUT-FILE ASSIGN TO 'out.dat'.
+
+---
+
+(start
+  (copybook_fragment
+    (select_statement
+      (WORD)
+      (assign_clause
+        (string))
+      (organization_clause
+        (SEQUENTIAL)))
+    (select_statement
+      (WORD)
+      (assign_clause
+        (string)))))
+
+================================================================================
+copybook: FD with records
+================================================================================
+
+       FD  IN-FILE.
+       01  IN-REC            PIC X(80).
+
+---
+
+(start
+  (copybook_fragment
+    (file_description
+      (file_type
+        (FD))
+      (file_description_entry
+        (WORD))
+      (record_description_list
+        (data_description
+          (level_number)
+          (entry_name)
+          (picture_clause
+            (picture_x)))))))
+
+================================================================================
+copybook: INPUT-OUTPUT SECTION
+================================================================================
+
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT IN-FILE ASSIGN TO 'in.dat'.
+
+---
+
+(start
+  (copybook_fragment
+    (input_output_section
+      (select_statement
+        (WORD)
+        (assign_clause
+          (string))))))
+
+================================================================================
+copybook: SPECIAL-NAMES clause
+================================================================================
+
+           DECIMAL-POINT IS COMMA.
+
+---
+
+(start
+  (copybook_fragment
+    (special_name
+      (decimal_point_clause))))

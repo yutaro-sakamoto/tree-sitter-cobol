@@ -44,7 +44,14 @@ module.exports = grammar({
     // without a program header.
     copybook_fragment: $ => choice(
       $.record_description_list,
-      $._procedure_division_contenet
+      $._procedure_division_contenet,
+      // ENVIRONMENT DIVISION pieces kept in copybooks
+      seq(optional($.configuration_section), $.input_output_section),
+      $.configuration_section,
+      repeat1($._configuration_paragraph),
+      repeat1($.select_statement),
+      repeat1(seq($.special_name, optional('.'))),
+      repeat1($.file_description)
     ),
 
     _LINE_COMMENT_ALIAS: $ => alias($._LINE_COMMENT, $.comment),
@@ -1492,10 +1499,11 @@ module.exports = grammar({
 
     copy_statement: $ => seq(
       $._COPY,
-      field('book', optional(choice($.WORD, $.string))),
+      // a template's book or library may be pseudo-text: COPY ==NAME==, COPY X IN ==LIB==
+      field('book', optional(choice($.WORD, $.string, $.pseudo_text))),
       field('lib_name', optional(seq(
         $._in_of,
-        choice($.WORD, $.string)))
+        choice($.WORD, $.string, $.pseudo_text)))
       ),
       field('supress', optional($.SUPPRESS)),
       optional($.replacing_clause),
@@ -3353,7 +3361,8 @@ module.exports = grammar({
     _WHEN_COMPILED_FUNC: $ => /[wW][hH][eE][nN]-[cC][oO][mM][pP][iI][lL][eE][dD]-[fF][uU][nN][cC]/,
     _WHEN_OTHER: $ => /[wW][hH][eE][nN][ \t\n]+[oO][tT][hH][eE][rR]/,
     _WITH: $ => /[wW][iI][tT][hH]/,
-    _WORD: $ => /([0-9][a-zA-Z0-9-]*[a-zA-Z][a-zA-Z0-9-]*)|([a-zA-Z][a-zA-Z0-9-]*)/,
+    // A template word may carry ==TAG== or :TAG: placeholders that COPY REPLACING fills in: ==PFX==-REC, WS-:SFX:
+    _WORD: $ => /([0-9][a-zA-Z0-9-]*[a-zA-Z][a-zA-Z0-9-]*)|([a-zA-Z][a-zA-Z0-9-]*)|([a-zA-Z0-9-]*((==[a-zA-Z0-9-]+==)|(:[a-zA-Z0-9-]+:))([a-zA-Z0-9-]|(==[a-zA-Z0-9-]+==)|(:[a-zA-Z0-9-]+:))*)/,
     _WORDS: $ => /[wW][oO][rR][dD][sS]/,
     _WORKING_STORAGE: $ => /[wW][oO][rR][kK][iI][nN][gG]-[sS][tT][oO][rR][aA][gG][eE]/,
     _YYYYDDD: $ => /[yY][yY][yY][yY][dD][dD][dD]/,
