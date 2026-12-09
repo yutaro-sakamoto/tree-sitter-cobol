@@ -37,6 +37,76 @@
         {
           "type": "SYMBOL",
           "name": "_procedure_division_contenet"
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "configuration_section"
+                },
+                {
+                  "type": "BLANK"
+                }
+              ]
+            },
+            {
+              "type": "SYMBOL",
+              "name": "input_output_section"
+            }
+          ]
+        },
+        {
+          "type": "SYMBOL",
+          "name": "configuration_section"
+        },
+        {
+          "type": "REPEAT1",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_configuration_paragraph"
+          }
+        },
+        {
+          "type": "REPEAT1",
+          "content": {
+            "type": "SYMBOL",
+            "name": "select_statement"
+          }
+        },
+        {
+          "type": "REPEAT1",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "special_name"
+              },
+              {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": "."
+                  },
+                  {
+                    "type": "BLANK"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "REPEAT1",
+          "content": {
+            "type": "SYMBOL",
+            "name": "file_description"
+          }
         }
       ]
     },
@@ -7625,6 +7695,10 @@
                   {
                     "type": "SYMBOL",
                     "name": "string"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "pseudo_text"
                   }
                 ]
               },
@@ -7657,6 +7731,10 @@
                       {
                         "type": "SYMBOL",
                         "name": "string"
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "pseudo_text"
                       }
                     ]
                   }
@@ -18650,7 +18728,7 @@
     },
     "_WORD": {
       "type": "PATTERN",
-      "value": "([0-9][a-zA-Z0-9-]*[a-zA-Z][a-zA-Z0-9-]*)|([a-zA-Z][a-zA-Z0-9-]*)"
+      "value": "([0-9][a-zA-Z0-9-]*[a-zA-Z][a-zA-Z0-9-]*)|([a-zA-Z][a-zA-Z0-9-]*)|([a-zA-Z0-9-]*((==[a-zA-Z0-9-]+==)|(:[a-zA-Z0-9-]+:))([a-zA-Z0-9-]|(==[a-zA-Z0-9-]+==)|(:[a-zA-Z0-9-]+:))*)"
     },
     "_WORDS": {
       "type": "PATTERN",

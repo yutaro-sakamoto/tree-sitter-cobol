@@ -3364,6 +3364,10 @@
             "named": true
           },
           {
+            "type": "pseudo_text",
+            "named": true
+          },
+          {
             "type": "string",
             "named": true
           }
@@ -3375,6 +3379,10 @@
         "types": [
           {
             "type": "WORD",
+            "named": true
+          },
+          {
+            "type": "pseudo_text",
             "named": true
           },
           {
@@ -3530,6 +3538,10 @@
           "named": true
         },
         {
+          "type": "configuration_section",
+          "named": true
+        },
+        {
           "type": "continue_statement",
           "named": true
         },
@@ -3574,6 +3586,10 @@
           "named": true
         },
         {
+          "type": "file_description",
+          "named": true
+        },
+        {
           "type": "free_statement",
           "named": true
         },
@@ -3591,6 +3607,10 @@
         },
         {
           "type": "initialize_statement",
+          "named": true
+        },
+        {
+          "type": "input_output_section",
           "named": true
         },
         {
@@ -3642,6 +3662,10 @@
           "named": true
         },
         {
+          "type": "object_computer_paragraph",
+          "named": true
+        },
+        {
           "type": "on_exception",
           "named": true
         },
@@ -3686,6 +3710,10 @@
           "named": true
         },
         {
+          "type": "repository_paragraph",
+          "named": true
+        },
+        {
           "type": "return_statement",
           "named": true
         },
@@ -3702,11 +3730,27 @@
           "named": true
         },
         {
+          "type": "select_statement",
+          "named": true
+        },
+        {
           "type": "set_statement",
           "named": true
         },
         {
           "type": "sort_statement",
+          "named": true
+        },
+        {
+          "type": "source_computer_paragraph",
+          "named": true
+        },
+        {
+          "type": "special_name",
+          "named": true
+        },
+        {
+          "type": "special_names_paragraph",
           "named": true
         },
         {
