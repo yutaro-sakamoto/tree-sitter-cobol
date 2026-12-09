@@ -1170,6 +1170,26 @@
           {
             "type": "YYYYMMDD",
             "named": true
+          },
+          {
+            "type": "h_string",
+            "named": true
+          },
+          {
+            "type": "n_string",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "x_string",
+            "named": true
           }
         ]
       }
@@ -4389,21 +4409,6 @@
     }
   },
   {
-    "type": "end_function",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "program_name",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "end_program",
     "named": true,
     "fields": {},
@@ -5389,25 +5394,6 @@
         },
         {
           "type": "x_string",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "function_division",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "as_literal",
-          "named": true
-        },
-        {
-          "type": "program_name",
           "named": true
         }
       ]
@@ -8350,6 +8336,10 @@
           "named": true
         },
         {
+          "type": "LINE",
+          "named": true
+        },
+        {
           "type": "RECORD",
           "named": true
         },
@@ -9493,6 +9483,10 @@
           "named": true
         },
         {
+          "type": "unlock_statement",
+          "named": true
+        },
+        {
           "type": "unstring_statement",
           "named": true
         },
@@ -9829,6 +9823,10 @@
         },
         {
           "type": "subtract_statement",
+          "named": true
+        },
+        {
+          "type": "unlock_statement",
           "named": true
         },
         {
@@ -12146,6 +12144,7 @@
   {
     "type": "start",
     "named": true,
+    "root": true,
     "fields": {},
     "children": {
       "multiple": true,
@@ -13208,6 +13207,22 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "unlock_statement",
+    "named": true,
+    "fields": {
+      "file_name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "WORD",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
